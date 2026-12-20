@@ -23,7 +23,7 @@ This game was developed with the use of Claude Code. See the [AI Disclosure](AI/
 
 The settings, their defaults and what they do are in `public/customize/undoredo.json`. That file makes the form at [customize.techlit.tools](https://customize.techlit.tools) and the table on the teacher overview. `configFromHash` in `src/game/config.ts` reads them. To add a setting or change a default, edit both files; a test checks that they match.
 
-The site's address is in `src/components/teacher/links.ts` and in the manifest's `preview_link`.
+The site's address is in `src/components/teacher/links.ts`, in the manifest's `preview_link`, and in the link preview tags in `index.html`.
 
 For play-testing, `#undoChance=100&redoChance=100&pickyChance=0` makes customers change their mind after every edit except the last, always followed by a redo. `#pickyChance=100` makes every customer ask to start over.
 

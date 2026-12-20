@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <title>Banner Shop</title>
+  <!-- The shop sign: the darker rect shows along the bottom edge, and the outline goes on top. -->
+  <g id="sign">
+    <rect x="1" y="1" width="30" height="30" rx="7" fill="#f0c63a" />
+    <rect x="1" y="1" width="30" height="26" rx="7" fill="#fedc58" />
+    <rect x="1" y="1" width="30" height="30" rx="7" fill="none" stroke="#592d3d" stroke-width="2" />
+  </g>
+  <!-- The site's undo arrow (HistoryArrowIcon.vue), drawn heavier. -->
+  <g id="undo-arrow" fill="none" stroke="#592d3d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 17 7 12l5-5" />
+    <path d="M7 12h11a6 6 0 0 1 0 12h-4" />
+  </g>
+</svg>
