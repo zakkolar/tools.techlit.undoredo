@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+/* Fonts are self-hosted from public/fonts/<font>/ (license files live alongside each font). */
+@font-face {
+  font-family: 'Teachers';
+  src: url('/fonts/teachers/Teachers-Variable.ttf') format('truetype');
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Teachers';
+  src: url('/fonts/teachers/Teachers-Italic-Variable.ttf') format('truetype');
+  font-weight: 400 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Chewy';
+  src: url('/fonts/chewy/Chewy-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Creepster';
+  src: url('/fonts/creepster/Creepster-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Pacifico';
+  src: url('/fonts/pacifico/Pacifico-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Special Elite';
+  src: url('/fonts/special-elite/SpecialElite-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Bungee';
+  src: url('/fonts/bungee/Bungee-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+
+/*
+ * Colors picked from the Beanheads avatars so the shop matches the customers:
+ * one plum outline color for everything, soft flat fills, and flat two-tone
+ * shading (a darker strip along one edge) instead of blurry shadows.
+ */
+@theme {
+  --font-ui: 'Teachers', system-ui, sans-serif;
+  /* Text and every outline: the avatars' plum. */
+  --color-shop-text: #592d3d;
+  --color-shop-border: #592d3d;
+  /* The wall (wallpaper stripes). */
+  --color-shop-surface: #e2f2fa;
+  --color-shop-wall-stripe: #cfe8f4;
+  /* Main accent (buttons, current history step): the avatars' sky blue. */
+  --color-shop-accent: #85c5e5;
+  --color-shop-accent-light: #d6edf8;
+  --color-shop-accent-strong: #a6d6ee;
+  --color-shop-accent-shade: #5aa9cc;
+  /* The ring around a focused button. */
+  --color-shop-focus: #1d78b0;
+  /* Small pops of color (the NOW tag, hints). */
+  --color-shop-highlight: #fedc58;
+  --color-shop-highlight-shade: #f0c63a;
+  /*
+   * The controls (toolbar, history). Thin blue-gray lines instead of plum outlines,
+   * so they read as the app's controls and not as things in the shop.
+   */
+  --color-control-text: #2f4a5a;
+  --color-control-muted: #5b7585;
+  --color-control-border: #b9d6e4;
+  --color-control-surface: #f3f9fc;
+  /* The shop counter the customer stands behind. */
+  --color-shop-counter: #d69ac7;
+  --color-shop-counter-shade: #c683b4;
+  --color-shop-counter-top: #f7e4f1;
+}
+
+/*
+ * Underline used on the banner and in the speech bubble. Set explicitly so it looks
+ * the same in every font (each font's built-in underline has a different weight and
+ * position):
+ * - fixed thickness;
+ * - a fixed distance below the baseline, clear of most descenders (g, y, p...);
+ * - no "skip-ink", so the line never breaks around a letter and looks like it was missed.
+ */
+.format-underline {
+  text-decoration-line: underline;
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.3em;
+  text-decoration-skip-ink: none;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-ui);
+  color: var(--color-shop-text);
+  /* Wallpaper stripes. */
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-shop-surface) 0 2.5rem,
+    var(--color-shop-wall-stripe) 2.5rem 5rem
+  );
+  /* Only the banner text is selectable; the rest of the UI isn't. */
+  user-select: none;
+}
+
+/* Two strings holding up a thing on the wall, running off the top of the screen. Needs position: absolute or relative. */
+.hanging-strings::before,
+.hanging-strings::after {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  width: 4px;
+  height: 100vh;
+  background: var(--color-shop-border);
+}
+.hanging-strings::before {
+  left: 0.75em;
+}
+.hanging-strings::after {
+  right: 0.75em;
+}
+
+/*
+ * The main button (start, next customer), inside the speech bubble: flat, solid sky blue.
+ * No border, so it doesn't compete with the bubble's outline.
+ */
+.primary-button {
+  @apply rounded-2xl bg-shop-accent px-6 py-2 text-lg font-extrabold whitespace-nowrap text-shop-text;
+  /* See-through, but high-contrast mode shows it as the button's edge. */
+  outline: 2px solid transparent;
+  transition:
+    transform 100ms,
+    background-color 100ms;
+}
+.primary-button:hover {
+  @apply bg-shop-accent-strong;
+}
+.primary-button:active {
+  transform: translateY(2px);
+}
+/* Hidden for mouse users when the button was focused automatically (see vFocus). */
+.primary-button:focus-visible:not([data-hide-focus-ring]) {
+  outline: 3px solid var(--color-shop-focus);
+  outline-offset: 3px;
+}
+
+/*
+ * A gentle wiggle every so often, so students notice the start and "next customer" buttons.
+ * Uses rotate, not transform, so the button can still pop in and press down.
+ */
+.wiggle {
+  animation: button-wiggle 1.6s ease-in-out 1s infinite;
+}
+@keyframes button-wiggle {
+  0%,
+  80%,
+  100% {
+    rotate: 0deg;
+  }
+  85% {
+    rotate: -3deg;
+  }
+  90% {
+    rotate: 3deg;
+  }
+  95% {
+    rotate: -2deg;
+  }
+}

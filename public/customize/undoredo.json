@@ -1,0 +1,86 @@
+{
+  "version": "1.0",
+  "preview_link": "https://undoredo.techlit.tools/",
+  "title": "Banner Shop - Undo/Redo Practice",
+  "format": "queryString",
+  "fields": [
+    {
+      "type": "heading",
+      "title": "Game"
+    },
+    {
+      "label": "Time Limit",
+      "key": "timeLimit",
+      "type": "number",
+      "default": 180,
+      "description": "Game time limit in seconds. Set to 0 for unlimited time."
+    },
+    {
+      "label": "Show Play Again",
+      "key": "showPlayAgain",
+      "type": "boolean",
+      "default": false,
+      "description": "Show the player a \"play again\" button after the time runs out"
+    },
+    {
+      "label": "Use sound",
+      "key": "useSound",
+      "type": "boolean",
+      "default": true,
+      "description": "Play sound effects"
+    },
+    {
+      "type": "heading",
+      "title": "Customers"
+    },
+    {
+      "label": "Minimum Edits",
+      "key": "minEdits",
+      "type": "number",
+      "default": 4,
+      "description": "The fewest changes a customer asks for before their banner is done. Each customer asks for a random number between the minimum and maximum. Changes they later ask to undo count too."
+    },
+    {
+      "label": "Maximum Edits",
+      "key": "maxEdits",
+      "type": "number",
+      "default": 6,
+      "description": "The most changes a customer asks for before their banner is done"
+    },
+    {
+      "label": "Undo Chance",
+      "key": "undoChance",
+      "type": "number",
+      "default": 33,
+      "description": "How likely a customer is to change their mind and ask for an undo after a correct edit, as a percent from 0 (never) to 100 (always). They never change their mind about the last edit."
+    },
+    {
+      "label": "Redo Requests",
+      "key": "redoEnabled",
+      "type": "boolean",
+      "default": true,
+      "description": "Customers sometimes ask for a redo after changing their mind. The Redo button works even when this is off, and customers still ask for a redo if the player undoes something by mistake."
+    },
+    {
+      "label": "Redo Chance",
+      "key": "redoChance",
+      "type": "number",
+      "default": 50,
+      "description": "How likely a customer is to ask for a redo after changing their mind and asking for an undo, as a percent from 0 to 100. Only used when Redo Requests is on."
+    },
+    {
+      "label": "Picky Customer Chance",
+      "key": "pickyChance",
+      "type": "number",
+      "default": 10,
+      "description": "How likely a customer is to be extra picky, as a percent from 0 to 100. Picky customers ask once to undo everything and start over."
+    },
+    {
+      "label": "Picky After Edits",
+      "key": "pickyAfterEdits",
+      "type": "number",
+      "default": 2,
+      "description": "The number of edits a picky customer waits for before asking to start over. Keep this lower than the number of edits per banner, or they won't get the chance to ask."
+    }
+  ]
+}
